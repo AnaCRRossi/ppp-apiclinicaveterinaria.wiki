@@ -103,14 +103,14 @@ A tabela a seguir apresenta o relacionamento entre os **épicos, histórias de u
 
 | Épico | User Story | Condições de Teste (CTs) | Tipo de Teste | Status |
 |:--|:--|:--|:--|:--:|
-| 🩺 Gestão de Médicos Veterinários | US01 - Cadastro de Médico | CT01 – CT05 | Teste Funcional Automatizado (Mocha/Chai) | ✅ Concluído |
-| 🐾 Gestão de Pacientes (Pets) | US02 - Cadastro de Paciente | CT06 – CT08 | Teste Funcional Automatizado (Mocha/Chai) | ✅ Concluído |
+| 🩺 Gestão de Médicos Veterinários | US01 - Cadastro de Médico | CT01 – CT05 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
+| 🐾 Gestão de Pacientes (Pets) | US02 - Cadastro de Paciente | CT06 – CT08 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
 | 🐾 Gestão de Pacientes (Pets) | US03 - Consulta de Pacientes | CT09 – CT10 | Teste Manual / Automatizado | ⏳ Planejado |
-| 💉 Gestão de Procedimentos | US04 - Cadastro de Procedimento | CT11 – CT13 | Teste Funcional Automatizado (Mocha/Chai) | ✅ Concluído |
-| 💉 Gestão de Procedimentos | US05 - Consulta de Procedimentos | CT14 | Teste Funcional Automatizado | ✅ Concluído |
-| 👩‍⚕️ Cadastro de Donos | US06 - Cadastro de Dono | CT15 – CT18 | Teste Funcional Automatizado (Mocha/Chai) | ✅ Concluído |
+| 💉 Gestão de Procedimentos | US04 - Cadastro de Procedimento | CT11 – CT13 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
+| 💉 Gestão de Procedimentos | US05 - Consulta de Procedimentos | CT14 | Teste Funcional Automatizado | ⚙️ Em andamento |
+| 👩‍⚕️ Cadastro de Donos | US06 - Cadastro de Dono | CT15 – CT18 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
 | 🧪 Qualidade e Testes | US07 - Teste de Performance | CT19 – CT21 | Teste de Performance (K6) | ✅ Concluído |
-| 🧪 Qualidade e Testes | US08 - Testes Funcionais | CT22 – CT25 | Teste Funcional Automatizado (Mocha/Chai) | ✅ Concluído |
+| 🧪 Qualidade e Testes | US08 - Testes Funcionais | CT22 – CT25 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
 | 🧪 Qualidade e Testes | — | — | Teste de Integração (Postman / Scripts JS) | ⏳ Planejado |
 | 🧪 Qualidade e Testes | — | — | Teste Exploratório (Manual) | ⏳ Planejado |
 
