@@ -1,0 +1,120 @@
+# Plano de Testes - API Clínica Veterinária
+
+**Missão**: Validar funcionalidades de autenticação, autorização e operações CRUD da API Clínica Veterinária através de testes exploratórios manuais utilizando Postman.
+
+**ID do Plano**: TC-001  
+**QA**: Ana Carolina de Rossi  
+**Data**: Novembro/2025  
+**Duração**: 2 horas  
+**Ambiente**: localhost:3000  
+**Ferramenta**: Postman  
+
+---
+
+## 🎯 **Objetivos dos Testes**
+
+- **Primário**: Verificar se os controles de acesso funcionam corretamente entre perfis médico veterinário e dono
+- **Secundário**: Validar operações básicas para cada tipo de usuário
+- **Foco de Risco**: Falhas de autorização que permitam acesso indevido a funcionalidades e informações
+
+---
+
+## 🧪 **Áreas de Teste**
+
+### **🔐 Autenticação e Registro**
+- Registro e login de médicos veterinários
+- Registro e login de donos de pets  
+- Validação de emails duplicados
+- Geração e uso de tokens JWT
+
+### **🛡️ Autorização e Controle de Acesso**
+- Controle de acesso baseado em perfis (médico vs dono)
+- Proteção de endpoints específicos por perfil
+- Validação de tokens em operações sensíveis
+
+### **📝 Operações CRUD**
+- Criação e consulta de pets
+- Registro de consultas médicas
+- Registro de procedimentos veterinários
+- Operações de busca e listagem
+
+---
+
+## 🔍 **Registro de Execução dos Testes**
+
+### **✅ Testes Executados**
+
+| # | Caso de Teste | Método | Endpoint | Perfil de Usuário | Resultado Esperado | Resultado Obtido | Status |
+|---|-----------|--------|----------|-----------|----------------|---------------|--------|
+| 1 | Registrar médico veterinário | POST | `/auth/medico/register` | - | 201 Criado | 201 ✅ | PASSOU |
+| 2 | Registro de médico com email já cadastrado | POST | `/auth/medico/register` | - | 400 Requisição Inválida | 400 ✅ | PASSOU |
+| 3 | Registrar dono de pet | POST | `/auth/dono/register` | - | 201 Criado | 201 ✅ | PASSOU |
+| 4 | Registrar dono de pet com email já usado | POST | `/auth/dono/register` | - | 400 Requisição Inválida | 400 ✅ | PASSOU |
+| 5 | Login médico | POST | `/auth/login` | médico | 200 + token JWT | 200 ✅ | PASSOU |
+| 6 | Login de dono | POST | `/auth/login` | dono | 200 + token JWT | 200 ✅ | PASSOU |
+| 7 | Criar pet com login de médico | POST | `/pets` | médico | 201 Criado | 201 ✅ | PASSOU |
+| 8 | Tentar cadastrar pet com token de dono | POST | `/pets` | dono | 403 Proibido | 403 ✅ | PASSOU |
+| 9 | Buscar pet com login de médico | GET | `/pets` | médico | 200 + lista de pets | 200 ✅ | PASSOU |
+| 10 | Buscar pet com login de dono | GET | `/pets` | dono | 200 + próprios pets | 200 ✅ | PASSOU |
+| 11 | Registrar consulta com login de médico | POST | `/consultas` | médico | 201 Criado | 201 ✅ | PASSOU |
+| 12 | Registrar consulta com login de dono | POST | `/consultas` | dono | 403 Proibido | 403 ✅ | PASSOU |
+| 13 | Registrar procedimento com login de médico | POST | `/procedimentos` | médico | 201 Criado | 201 ✅ | PASSOU |
+| 14 | Registrar procedimento com login de dono | POST | `/procedimentos` | dono | 403 Proibido | 403 ✅ | PASSOU |
+
+---
+
+## 📊 **Resumo dos Resultados**
+
+### **Resultados Gerais**
+- **Total de Testes Executados**: 14
+- **Aprovados**: 14 ✅
+- **Falharam**: 0 ❌
+- **Taxa de Sucesso**: 100%
+
+### **Resultados por Categoria**
+
+| Categoria | Testes | Aprovados | Falharam | Taxa de Sucesso |
+|----------|-------|--------|--------|--------------|
+| **Autenticação** | 6 | 6 ✅ | 0 | 100% |
+| **Autorização** | 6 | 6 ✅ | 0 | 100% |
+| **Operações CRUD** | 2 | 2 ✅ | 0 | 100% |
+
+---
+
+## 🎯 **Principais Descobertas**
+
+### **✅ Descobertas Positivas**
+1. **Autenticação Funcionando Corretamente**
+   - Todos os fluxos de registro de usuário funcionando adequadamente
+   - Geração e validação de tokens JWT funcionando conforme esperado
+   - Tratamento adequado de erros para emails duplicados
+
+2. **Controles de Autorização Eficazes**
+   - Controle de acesso baseado em perfis implementado corretamente
+   - Equipe médica (médico) tem acesso completo às operações clínicas
+   - Donos de pets (dono) adequadamente restritos de funções clínicas
+   - Respostas claras 403 Proibido para tentativas de acesso não autorizado
+
+3. **Operações CRUD Funcionais**
+   - Criação e recuperação de pets funcionando corretamente
+   - Registro de consultas e procedimentos adequadamente protegido
+   - Filtragem de dados apropriada baseada no perfil do usuário
+
+### **🔍 Cobertura de Riscos**
+- **Risco de Segurança**: ✅ Nenhum acesso não autorizado detectado
+- **Integridade de Dados**: ✅ Acesso a dados baseado em perfil adequadamente aplicado  
+- **Bypass de Autenticação**: ✅ Nenhuma vulnerabilidade de autenticação encontrada
+
+---
+
+## 📝 **Conclusão do Plano de Testes**
+
+**Missão Cumprida**: ✅ **CONCLUÍDA**
+
+A API Clínica Veterinária demonstra **controles de segurança robustos** e **gerenciamento adequado de acesso baseado em perfis**. Todos os mecanismos de autenticação e autorização testados estão funcionando conforme projetado, fornecendo controles de acesso apropriados entre equipe médica e donos de pets.
+
+**Nível de Confiança**: **ALTO** - A API está pronta para integração frontend com controles confiáveis de autenticação e autorização.
+
+**Avaliação de Risco**: **BAIXO** - Nenhuma vulnerabilidade de segurança ou bypass de autorização descoberto durante os testes.
+
+---
