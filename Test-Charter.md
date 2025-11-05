@@ -118,3 +118,60 @@ A API Clínica Veterinária demonstra **controles de segurança robustos** e **g
 **Avaliação de Risco**: **BAIXO** - Nenhuma vulnerabilidade de segurança ou bypass de autorização descoberto durante os testes.
 
 ---
+## **Evidências dos testes**
+
+1 - Registrar médico veterinário
+
+<img width="886" height="365" alt="image" src="https://github.com/user-attachments/assets/729fdc3b-ea7d-4491-919a-78352bb41e14" />
+
+2 - Registro de médico com email já cadastrado
+
+<img width="886" height="396" alt="image" src="https://github.com/user-attachments/assets/f6d9625f-9a50-4772-966a-0d93c9351a12" />
+
+3 - Registrar dono de pet
+
+<img width="886" height="381" alt="image" src="https://github.com/user-attachments/assets/a1911ad7-d093-4357-9779-680b1556dfd1" />
+
+4 - Registrar dono de pet com email já usado
+
+<img width="886" height="365" alt="image" src="https://github.com/user-attachments/assets/ab9a855f-10d2-40df-855c-7e111b135c87" />
+
+5 - Login médico
+
+<img width="886" height="387" alt="image" src="https://github.com/user-attachments/assets/20ccf3b4-78a6-48c8-b483-025b8c47bb63" />
+
+6 - Login de dono
+
+<img width="886" height="390" alt="image" src="https://github.com/user-attachments/assets/c2929fd2-6f35-4236-b03e-2e463c83a0a0" />
+
+7 - Criar pet com login de médico
+
+<img width="886" height="392" alt="image" src="https://github.com/user-attachments/assets/3d3c796e-4f7e-4e5c-8e34-dd72d779a51f" />
+
+8 - Tentar cadastrar pet com token de dono
+
+<img width="886" height="359" alt="image" src="https://github.com/user-attachments/assets/3e9c23b6-3507-4ebd-b006-09af6efa318d" />
+
+9 - Buscar pet com login de médico
+
+<img width="886" height="361" alt="image" src="https://github.com/user-attachments/assets/3d71221a-748d-4fdc-88d5-521b42150339" />
+
+10 - Buscar pet com login de dono
+
+<img width="886" height="344" alt="image" src="https://github.com/user-attachments/assets/661fda5d-14a8-4652-a6c5-06a151a01742" />
+
+11 - Registrar consulta com login de médico
+
+<img width="886" height="375" alt="image" src="https://github.com/user-attachments/assets/5572e9b6-3e0f-431c-868e-66c00a73ba7c" />
+
+12 - Registrar consulta com login de dono
+
+<img width="886" height="333" alt="image" src="https://github.com/user-attachments/assets/012d717c-46cd-441f-8145-f8822289502a" />
+
+13 - Registrar procedimento com login de médico
+
+<img width="886" height="366" alt="image" src="https://github.com/user-attachments/assets/c745b3ca-738b-490d-b135-54963c7782cc" />
+
+14 - Registrar procedimento com login de dono
+
+<img width="886" height="358" alt="image" src="https://github.com/user-attachments/assets/a480f613-3913-4909-be59-3eba7ad85776" />
