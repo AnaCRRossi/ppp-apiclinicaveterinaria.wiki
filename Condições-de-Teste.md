@@ -3,6 +3,7 @@
 As Condições de Teste foram definidas com base na análise da estrutura e documentação das regras de negócio da **API Clínica Veterinária**.  
 O objetivo é garantir que todas as funcionalidades implementadas atendam aos critérios de qualidade esperados, assegurando o correto funcionamento dos endpoints de cadastro, consulta e relacionamento entre médicos, pacientes e procedimentos.
 
+condição é só uma ideia e ao plano é mais especifico
 ---
 
 ## 🩺 Épico 1 – Gestão de Médicos Veterinários
