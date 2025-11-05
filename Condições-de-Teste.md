@@ -1,90 +1,118 @@
-# 🧪 Condições de Teste – API Clínica Veterinária
+# Condições de Teste – API Clínica Veterinária
 
-As Condições de Teste foram definidas com base na análise da estrutura e documentação das regras de negócio da **API Clínica Veterinária**.  
-O objetivo é garantir que todas as funcionalidades implementadas atendam aos critérios de qualidade esperados, assegurando o correto funcionamento dos endpoints de cadastro, consulta e relacionamento entre médicos, pacientes e procedimentos.
+As Condições de Teste foram definidas com base na análise dos épicos e user stories desenvolvidos para a API Clínica Veterinária.
 
-condição é só uma ideia e ao plano é mais especifico
----
+O objetivo é garantir que todas as funcionalidades implementadas atendam aos critérios de qualidade esperados, assegurando o correto funcionamento dos endpoints de autenticação, autorização e operações clínicas entre médicos veterinários e donos de pets.
 
-## 🩺 Épico 1 – Gestão de Médicos Veterinários
-
-### User Story 1.1  
-> Como **médico veterinário**, quero **cadastrar minhas informações profissionais** no sistema, para que eu possa ser identificado e realizar atendimentos.
-
-| ID    | Descrição                                                                                                     | Prioridade |
-|:------|:-------------------------------------------------------------------------------------------------------------|:-----------:|
-| CT01  | Validar cadastro de médico veterinário com **nome e e-mail**, deve cadastrar com sucesso.                    | 🔴 Alta |
-| CT02  | Verificar se o sistema **impede cadastro de médicos duplicados** com o mesmo e-mail.                         | 🔴 Alta |
-| CT03  | Verificar se **campos obrigatórios não preenchidos** retornam erro de validação (`status 400`).              | 🔴 Alta |
-| CT04  | Validar se o **endpoint retorna status 201** e as informações corretas após o cadastro.                      | 🟡 Média |
-| CT05  | Verificar se o **e-mail inválido** retorna erro de validação.                                                | 🟡 Média |
+**Condição de Teste** é apenas uma ideia geral do que deve ser validado, enquanto o **Plano de Teste** detalha especificamente como implementar cada validação.
 
 ---
 
-## 🐾 Épico 2 – Gestão de Pacientes (Pets)
+## 🔐 **Épico 1 – Sistema de Autenticação**
 
-### User Story 2.1  
-> Como **dono do pet**, quero **registrar um novo animal** no sistema, para que ele possa ser identificado e atendido na clínica.
+### **User Story 1.1**
+Como médico veterinário, quero me registrar no sistema da clínica, para que eu possa acessar e gerenciar informações clínicas dos pacientes.
 
-| ID    | Descrição                                                                                                        | Prioridade |
-|:------|:----------------------------------------------------------------------------------------------------------------|:-----------:|
-| CT06  | Validar cadastro de pet com **nome, espécie, idade e dono**, deve cadastrar com sucesso (`status 201`).         | 🔴 Alta |
-| CT07  | Verificar se o sistema **impede o cadastro** quando o dono informado **não existe** (`status 404`).             | 🔴 Alta |
-| CT08  | Validar que **campos obrigatórios** não preenchidos retornam erro de validação (`status 400`).                  | 🔴 Alta |
-| CT09  | Confirmar se o **pet é corretamente vinculado ao dono** no banco de dados.                                      | 🟡 Média |
-| CT10  | Validar se o **endpoint de listagem de pets** retorna os dados esperados (`status 200`).                        | 🟢 Baixa |
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT01** | Validar registro de médico veterinário com nome, email e senha válidos, deve cadastrar com sucesso. | 🔴 Alta |
+| **CT02** | Verificar se o sistema impede registro de médicos duplicados com o mesmo email. | 🔴 Alta |
+| **CT03** | Validar se o endpoint retorna status 201 e as informações corretas após o cadastro (sem senha). | 🟡 Média |
 
----
+### **User Story 1.2**
+Como dono de pet, quero me registrar no sistema da clínica, para que eu possa acompanhar os cuidados e histórico do meu animal.
 
-## 💉 Épico 3 – Gestão de Procedimentos
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT04** | Validar registro de dono de pet com nome, email e senha válidos, deve cadastrar com sucesso. | 🔴 Alta |
+| **CT05** | Verificar se o sistema impede registro de donos duplicados com o mesmo email. | 🔴 Alta |
+| **CT06** | Validar se o endpoint retorna status 201 e as informações corretas após o cadastro (sem senha). | 🟡 Média |
 
-### User Story 3.1  
-> Como **médico veterinário**, quero **registrar novos procedimentos** realizados na clínica, para manter o histórico de atendimentos e serviços.
+### **User Story 1.3**
+Como usuário registrado (médico ou dono), quero fazer login no sistema, para que eu possa acessar as funcionalidades disponíveis para meu perfil.
 
-| ID    | Descrição                                                                                                       | Prioridade |
-|:------|:---------------------------------------------------------------------------------------------------------------|:-----------:|
-| CT11  | Validar cadastro de procedimento com **nome, descrição e valor**, deve cadastrar com sucesso (`status 201`).    | 🔴 Alta |
-| CT12  | Verificar se o sistema **retorna erro** quando algum campo obrigatório não é informado (`status 400`).          | 🔴 Alta |
-| CT13  | Validar que **procedimentos duplicados** (mesmo nome) não são aceitos.                                          | 🟡 Média |
-| CT14  | Verificar se o endpoint de **listagem de procedimentos** retorna todos os registros (`status 200`).             | 🟢 Baixa |
-
----
-
-## 👩‍⚕️ Épico 4 – Cadastro de Donos
-
-### User Story 4.1  
-> Como **médico veterinário**, quero **registrar um novo dono de pet**, para que os animais possam ser vinculados corretamente aos seus tutores.
-
-| ID    | Descrição                                                                                              | Prioridade |
-|:------|:------------------------------------------------------------------------------------------------------|:-----------:|
-| CT15  | Validar cadastro de dono com **nome e telefone**, deve cadastrar com sucesso (`status 201`).          | 🔴 Alta |
-| CT16  | Verificar se **campos obrigatórios** não preenchidos retornam erro de validação (`status 400`).       | 🔴 Alta |
-| CT17  | Confirmar se o **telefone é válido** e segue o formato esperado.                                      | 🟡 Média |
-| CT18  | Validar se o endpoint **retorna os dados corretos** após o cadastro.                                  | 🟢 Baixa |
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT07** | Validar login de médico veterinário com credenciais corretas retorna token JWT. | 🔴 Alta |
+| **CT08** | Validar login de dono de pet com credenciais corretas retorna token JWT. | 🔴 Alta |
+| **CT09** | Verificar se login com credenciais inválidas retorna erro de autenticação (status 401). | 🔴 Alta |
+| **CT10** | Confirmar se o token JWT contém informações corretas do usuário e role apropriado. | 🟡 Média |
 
 ---
 
-## 🧪 Épico 5 – Qualidade e Testes
+## 🛡️ **Épico 2 – Controle de Acesso e Autorização**
 
-### User Story 5.1  
-> Como **QA**, quero **avaliar o desempenho da API sob diferentes níveis de carga**, para garantir estabilidade sob uso intenso.
+### **User Story 2.1**
+Como sistema de segurança, quero controlar o acesso aos registros de consultas, para que apenas médicos veterinários possam visualizar informações clínicas.
 
-| ID    | Descrição                                                                                                 | Prioridade |
-|:------|:----------------------------------------------------------------------------------------------------------|:-----------:|
-| CT19  | Executar testes de performance com **K6** simulando diferentes estágios de carga.                         | 🔴 Alta |
-| CT20  | Validar se os **thresholds definidos** (tempo de resposta e taxa de sucesso) são atingidos.               | 🔴 Alta |
-| CT21  | Registrar métricas de **tempo médio de resposta e número de falhas**.                                    | 🟡 Média |
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT11** | Validar que médico autenticado pode acessar listagem de consultas (status 200). | 🔴 Alta |
+| **CT12** | Verificar que dono de pet é negado ao tentar acessar consultas (status 403). | 🔴 Alta |
+| **CT13** | Validar que requisições sem token de autenticação são rejeitadas (status 401). | 🔴 Alta |
+| **CT14** | Verificar que requisições com token inválido são rejeitadas (status 401). | 🟡 Média |
 
-### User Story 5.2  
-> Como **QA**, quero **validar os endpoints principais da API com testes funcionais automatizados**, para garantir que estão retornando as respostas esperadas.
+### **User Story 2.2**
+Como sistema de segurança, quero controlar o acesso aos registros de procedimentos, para que apenas médicos veterinários possam visualizar informações de procedimentos clínicos.
 
-| ID    | Descrição                                                                                              | Prioridade |
-|:------|:------------------------------------------------------------------------------------------------------|:-----------:|
-| CT22  | Criar testes automatizados com **Mocha/Chai** para validar os endpoints principais.                   | 🔴 Alta |
-| CT23  | Garantir que todos os testes retornem **status “passed”** no terminal.                                | 🔴 Alta |
-| CT24  | Verificar que os testes cobrem **cadastro e listagem** de médicos, pets, procedimentos e donos.       | 🟡 Média |
-| CT25  | Registrar resultados e evidências dos testes funcionais.                                              | 🟢 Baixa |
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT15** | Validar que médico autenticado pode acessar listagem de procedimentos (status 200). | 🔴 Alta |
+| **CT16** | Verificar que dono de pet é negado ao tentar acessar procedimentos (status 403). | 🔴 Alta |
+| **CT17** | Validar proteção adequada dos endpoints de procedimentos contra acesso não autorizado. | 🟡 Média |
+
+### **User Story 2.3**
+Como sistema de segurança, quero controlar quem pode cadastrar novos pets, para que apenas médicos veterinários possam registrar animais no sistema.
+
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT18** | Validar que médico autenticado pode criar pets com dados válidos (status 201). | 🔴 Alta |
+| **CT19** | Verificar que dono de pet é negado ao tentar criar pets (status 403). | 🔴 Alta |
+| **CT20** | Validar que criação de pet sem token de autenticação é rejeitada (status 401). | 🔴 Alta |
+| **CT21** | Confirmar que pet é vinculado corretamente ao dono especificado. | 🟡 Média |
 
 ---
 
+## 🐾 **Épico 3 – Gestão de Pets**
 
+### **User Story 3.1**
+Como médico veterinário, quero visualizar informações de todos os pets da clínica, para que eu possa ter acesso completo aos pacientes para atendimento.
+
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT22** | Validar que médico pode visualizar lista completa de pets da clínica (status 200). | 🔴 Alta |
+| **CT23** | Verificar se a resposta contém dados detalhados dos animais cadastrados. | 🟡 Média |
+| **CT24** | Confirmar que acesso é adequadamente protegido por autenticação. | 🟡 Média |
+
+### **User Story 3.2**
+Como dono de pet, quero visualizar informações dos meus pets, para que eu possa acompanhar os dados dos meus animais.
+
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT25** | Validar que dono pode visualizar apenas seus próprios pets (status 200). | 🔴 Alta |
+| **CT26** | Verificar se o sistema filtra automaticamente os pets baseado no usuário logado. | 🔴 Alta |
+| **CT27** | Confirmar que acesso é adequadamente protegido por autenticação. | 🟡 Média |
+
+---
+
+## 🏥 **Épico 4 – Operações Clínicas**
+
+### **User Story 4.1**
+Como médico veterinário, quero registrar consultas realizadas, para que eu possa manter o histórico médico dos pacientes.
+
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT28** | Validar que médico pode registrar consultas com dados válidos (status 201). | 🔴 Alta |
+| **CT29** | Verificar que dono de pet é impedido de registrar consultas (status 403). | 🔴 Alta |
+| **CT30** | Validar que operação é adequadamente protegida por autenticação. | 🔴 Alta |
+| **CT31** | Confirmar que dados da consulta são armazenados corretamente no sistema. | 🟡 Média |
+
+### **User Story 4.2**
+Como médico veterinário, quero registrar procedimentos realizados, para que eu possa documentar todos os tratamentos aplicados.
+
+| ID | Descrição | Prioridade |
+|---|---|---|
+| **CT32** | Validar que médico pode registrar procedimentos com dados válidos (status 201). | 🔴 Alta |
+| **CT33** | Verificar que dono de pet é impedido de registrar procedimentos (status 403). | 🔴 Alta |
+| **CT34** | Validar que operação é adequadamente protegida por autenticação. | 🔴 Alta |
+| **CT35** | Confirmar que dados do procedimento são armazenados corretamente no sistema. | 🟡 Média |
