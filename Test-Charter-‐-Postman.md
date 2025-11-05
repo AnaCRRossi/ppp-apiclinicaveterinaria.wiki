@@ -13,9 +13,9 @@
 
 ## 🎯 **Objetivos dos Testes**
 
-- **Primário**: Verificar se os controles de acesso funcionam corretamente entre perfis médico veterinário e dono
-- **Secundário**: Validar operações básicas para cada tipo de usuário
-- **Foco de Risco**: Falhas de autorização que permitam acesso indevido a funcionalidades e informações
+- **Primário**: Verificar se os controles de acesso funcionam corretamente entre perfis médico e dono
+- **Secundário**: Validar operações CRUD básicas para cada tipo de usuário
+- **Foco de Risco**: Falhas de autorização que permitam acesso indevido a recursos
 
 ---
 
@@ -65,19 +65,32 @@
 
 ## 📊 **Resumo dos Resultados**
 
-### **Resultados Gerais**
+### **Resultados Gerais - Testes Manuais (Postman)**
 - **Total de Testes Executados**: 14
 - **Aprovados**: 14 ✅
 - **Falharam**: 0 ❌
 - **Taxa de Sucesso**: 100%
 
-### **Resultados por Categoria**
+### **Resultados Gerais - Testes Automatizados (Complementares)**
+- **Total de Testes Executados**: 22
+- **Aprovados**: 20 ✅
+- **Falharam**: 2 ❌ (bugs de validação)
+- **Taxa de Sucesso**: 91%
+
+### **Resultados por Categoria - Testes Manuais**
 
 | Categoria | Testes | Aprovados | Falharam | Taxa de Sucesso |
 |----------|-------|--------|--------|--------------|
 | **Autenticação** | 6 | 6 ✅ | 0 | 100% |
 | **Autorização** | 6 | 6 ✅ | 0 | 100% |
 | **Operações CRUD** | 2 | 2 ✅ | 0 | 100% |
+
+### **Bugs Identificados por Testes Automatizados**
+
+| Bug | Descrição | Impacto | Prioridade |
+|-----|-----------|---------|------------|
+| **Bug #1** | Email inválido aceito no registro | Dados inconsistentes | 🟡 Média |
+| **Bug #2** | Nome vazio aceito no registro | Identificação inadequada | 🟡 Média |
 
 ---
 
@@ -100,22 +113,68 @@
    - Registro de consultas e procedimentos adequadamente protegido
    - Filtragem de dados apropriada baseada no perfil do usuário
 
+### **❌ Descobertas Negativas (Bugs Identificados)**
+
+**Nota**: Durante os testes automatizados complementares (Mocha/Chai/SuperTest), foram identificados **2 bugs de validação** que não foram detectados nos testes manuais do Postman:
+
+1. **Validação de Email Inadequada**
+   - **Problema**: API aceita emails com formato inválido (ex: "email-sem-arroba")
+   - **Endpoint**: `POST /auth/medico/register` e `POST /auth/dono/register`
+   - **Resultado Esperado**: Status 400 com mensagem "Email inválido"
+   - **Resultado Obtido**: Status 201 (aceita e cria usuário)
+   - **Impacto**: Dados inconsistentes podem ser inseridos no sistema
+   - **Prioridade**: 🟡 Média
+
+2. **Validação de Nome Obrigatório Ausente**
+   - **Problema**: API aceita registro com campo nome vazio ("")
+   - **Endpoint**: `POST /auth/dono/register` e `POST /auth/medico/register`
+   - **Resultado Esperado**: Status 400 com mensagem "Nome é obrigatório"
+   - **Resultado Obtido**: Status 201 (aceita e cria usuário)
+   - **Impacto**: Usuários podem ser criados sem identificação adequada
+   - **Prioridade**: 🟡 Média
+
+**Observação**: Estes bugs foram identificados através de **testes automatizados** que complementaram os testes manuais, demonstrando a importância de múltiplas abordagens de teste.
+
 ### **🔍 Cobertura de Riscos**
 - **Risco de Segurança**: ✅ Nenhum acesso não autorizado detectado
-- **Integridade de Dados**: ✅ Acesso a dados baseado em perfil adequadamente aplicado  
+- **Integridade de Dados**: ⚠️ Validações de entrada precisam de melhoria (2 bugs identificados)
 - **Bypass de Autenticação**: ✅ Nenhuma vulnerabilidade de autenticação encontrada
+- **Qualidade de Dados**: ❌ Dados inválidos podem ser aceitos pelo sistema
+
+---
+**🐛 Correções Prioritárias:**
+1. **Implementar validação de email** nos endpoints de registro
+   - Adicionar regex para validação de formato de email
+   - Retornar erro 400 para emails inválidos
+   
+2. **Implementar validação de nome obrigatório** nos endpoints de registro
+   - Verificar se campo nome não está vazio ou apenas espaços
+   - Retornar erro 400 com mensagem clara
+
+**📈 Melhorias Gerais:**
+- Considerar testes automatizados de regressão para fluxos principais de autenticação
+- Documentar padrões de autenticação da API para desenvolvimento frontend
+- Planejar testes de performance sob condições de carga
+- **Expandir testes automatizados** para cobrir outros endpoints (pets, consultas, procedimentos)
 
 ---
 
 ## 📝 **Conclusão do Plano de Testes**
 
-**Missão Cumprida**: ✅ **CONCLUÍDA**
+**Missão Cumprida**: ✅ **CONCLUÍDA COM OBSERVAÇÕES**
 
 A API Clínica Veterinária demonstra **controles de segurança robustos** e **gerenciamento adequado de acesso baseado em perfis**. Todos os mecanismos de autenticação e autorização testados estão funcionando conforme projetado, fornecendo controles de acesso apropriados entre equipe médica e donos de pets.
 
-**Nível de Confiança**: **ALTO** - A API está pronta para integração frontend com controles confiáveis de autenticação e autorização.
+**Resultados dos Testes Manuais**: ✅ **100% de sucesso** - Todas as funcionalidades principais operando corretamente.
 
-**Avaliação de Risco**: **BAIXO** - Nenhuma vulnerabilidade de segurança ou bypass de autorização descoberto durante os testes.
+**Resultados dos Testes Automatizados**: ⚠️ **91% de sucesso** - 2 bugs de validação identificados que requerem correção.
+
+**Nível de Confiança**: **ALTO** para funcionalidades principais | **MÉDIO** para validação de dados de entrada.
+
+**Avaliação de Risco**: 
+- **Segurança**: **BAIXO** - Nenhuma vulnerabilidade crítica encontrada
+- **Qualidade de Dados**: **MÉDIO** - Validações de entrada precisam de aprimoramento
+- **Funcionalidade**: **BAIXO** - Todas as operações essenciais funcionando adequadamente
 
 ---
 ## **Evidências dos testes**
