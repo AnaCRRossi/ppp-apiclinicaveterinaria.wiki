@@ -1,128 +1,201 @@
-# 🧪 Plano e Estratégia de Testes
+# 🧪 Plano e Estratégia de Testes Adaptada
+
+**Projeto**: API Clínica Veterinária  
+**Versão**: 1.0  
+**Data**: Novembro 2025  
 
 ---
 
-## 1. Épico e Estimativa Geral de Esforço em Testes
+## 1. Épicos e Estimativa Geral de Esforço em Testes
 
 | Épico | Esforço |
-|:--|:--:|
-| Gestão de Médicos Veterinários | Alto |
-| Gestão de Pacientes (Pets) | Alto |
-| Gestão de Procedimentos | Médio |
-| Cadastro de Donos | Médio |
-| Qualidade e Testes (K6 / Mocha-Chai) | Alto |
+|-------|---------|
+| Sistema de Autenticação | Alto |
+| Controle de Acesso e Autorização | Médio |
+| Gestão de Pets | Médio |
+| Operações Clínicas | Médio |
+| Infraestrutura de Testes | Alto |
 
 ---
 
 ## 2. User Stories e Estimativa de Esforço em Testes
 
-### 🩺 Épico 1: Gestão de Médicos Veterinários
+### **🔐 Épico 1: Sistema de Autenticação**
 
 | Código | Descrição | Esforço |
-|:--|:--|:--:|
-| US01 | Como médico veterinário, quero cadastrar minhas informações profissionais no sistema, para que eu possa ser identificado e realizar atendimentos. | Alto |
+|--------|-----------|---------|
+| **US1.1** | Como médico veterinário quero me registrar no sistema prestador da clínica para acessar o sistema. | Alto |
+| **US1.2** | Como dono de pet quero me registrar no sistema para acessar funcionalidades disponíveis. | Alto |
+| **US1.3** | Como usuário registrado quero fazer login para acessar minha conta autenticada. | Alto |
 
----
-
-### 🐾 Épico 2: Gestão de Pacientes (Pets)
-
-| Código | Descrição | Esforço |
-|:--|:--|:--:|
-| US02 | Como dono do pet, quero registrar um novo animal no sistema, para que ele possa ser identificado e atendido na clínica. | Alto |
-| US03 | Como médico veterinário, quero consultar a lista de pets cadastrados, para visualizar o histórico e informações dos pacientes. | Médio |
-
----
-
-### 💉 Épico 3: Gestão de Procedimentos
+### **🛡️ Épico 2: Controle de Acesso e Autorização**
 
 | Código | Descrição | Esforço |
-|:--|:--|:--:|
-| US04 | Como médico veterinário, quero registrar novos procedimentos realizados na clínica, para manter o histórico de atendimentos e serviços. | Médio |
-| US05 | Como dono do pet, quero consultar a lista de procedimentos disponíveis, para entender quais serviços a clínica oferece. | Baixo |
+|--------|-----------|---------|
+| **US2.1** | Como sistema quero controlar acesso a consultas para disponibilizar apenas para médicos. | Alto |
+| **US2.2** | Como sistema quero controlar acesso a procedimentos para disponibilizar apenas para médicos. | Alto |
+| **US2.3** | Como sistema quero controlar criação de pets para permitir apenas médicos autenticados. | Médio |
 
----
-
-### 👩‍⚕️ Épico 4: Cadastro de Donos
-
-| Código | Descrição | Esforço |
-|:--|:--|:--:|
-| US06 | Como médico veterinário, quero registrar um novo dono de pet, para que os animais possam ser vinculados corretamente aos seus tutores. | Médio |
-
----
-
-### 🧪 Épico 5: Qualidade e Testes
+### **🐾 Épico 3: Gestão de Pets**
 
 | Código | Descrição | Esforço |
-|:--|:--|:--:|
-| US07 | Como QA, quero avaliar o desempenho da API sob diferentes níveis de carga, para garantir estabilidade sob uso intenso. | Alto |
-| US08 | Como QA, quero validar os endpoints principais da API com testes funcionais automatizados, para garantir que estão retornando as respostas esperadas. | Alto |
+|--------|-----------|---------|
+| **US3.1** | Como médico quero visualizar todos os pets da clínica para ter acesso completo aos pacientes. | Alto |
+| **US3.2** | Como dono quero visualizar apenas meus pets para acompanhar meus animais. | Médio |
+
+### **🏥 Épico 4: Operações Clínicas**
+
+| Código | Descrição | Esforço |
+|--------|-----------|---------|
+| **US4.1** | Como médico quero registrar consultas realizadas para manter histórico médico dos pacientes. | Alto |
+| **US4.2** | Como médico quero registrar procedimentos realizados para documentar tratamentos aplicados. | Alto |
+
+### **🧪 Épico 5: Infraestrutura de Testes**
+
+| Código | Descrição | Esforço |
+|--------|-----------|---------|
+| **US5.1** | Como QA quero implementar testes automatizados com framework robusto para garantir qualidade. | Alto |
+| **US5.2** | Como QA quero criar helpers reutilizáveis para facilitar manutenção dos testes. | Médio |
 
 ---
 
-## 3. Estratégia de Testes
+## 3. Condições de Teste e Cenários
 
-A estratégia adotada visa garantir **cobertura total das principais funcionalidades** da API Clínica Veterinária, com foco em qualidade, rastreabilidade e desempenho.
+### **CT 1.1 - Como médico veterinário quero me registrar no sistema prestador da clínica para acessar o sistema.**
 
-| Tipo de Teste | Objetivo | Ferramenta / Abordagem |
-|:--|:--|:--|
-| **Teste Funcional Automatizado** | Validar comportamento dos endpoints e regras de negócio. | Mocha / Chai |
-| **Teste de Performance e Carga** | Avaliar o tempo de resposta e estabilidade sob carga. | K6 |
-| **Teste de Integração** | Validar interação entre módulos e endpoints relacionados. | Postman / Scripts JS |
-| **Teste de Validação de Dados** | Garantir consistência nas respostas JSON e no banco. | Chai Assertions |
-| **Teste Manual Exploratório** | Verificar fluxos e comportamentos não automatizados. | Postman |
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Cadastrar médico com nome, email e senha válidos | **POST /auth/medico/register** - Cadastro realizado com sucesso | Alto |
+| C02 | Tentar cadastrar médico com email já existente | **POST /auth/medico/register** - Erro 400 com mensagem apropriada | Alto |
+| C03 | Validar formato da resposta após cadastro | **POST /auth/medico/register** - Respsta com id, nome, email (sem senha) | Alto |
+
+### **CT 1.2 - Como dono de pet quero me registrar no sistema para acessar funcionalidades disponíveis.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Cadastrar dono com nome, email e senha válidos | **POST /auth/dono/register** - Cadastro realizado com sucesso | Alto |
+| C02 | Tentar cadastrar dono com email já existente | **POST /auth/dono/register** - Erro 400 com mensagem apropriada | Alto |
+| C03 | Validar formato da resposta após cadastro | **POST /auth/dono/register** - Resposta com id, nome, email (sem senha) | Alto |
+
+### **CT 1.3 - Como usuário registrado quero fazer login para acessar minha conta autenticada.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Fazer login com credenciais de médico válidas | **POST /auth/login** - Login realizado, token JWT retornado | Alto |
+| C02 | Fazer login com credenciais de dono válidas | **POST /auth/login** - Login realizado, token JWT retornado | Alto |
+| C03 | Tentar login com credenciais inválidas | **POST /auth/login** - Erro 401 com mensagem de credenciais inválidas | Alto |
+| C04 | Validar conteúdo do token JWT retornado | **POST /auth/login** - Token contém role correto (medico/dono) | Médio |
+
+### **CT 2.1 - Como sistema quero controlar acesso a consultas para disponibilizar apenas para médicos.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Médico autenticado acessa listagem de consultas | **GET /consultas** - Acesso permitido, lista retornada | Alto |
+| C02 | Dono autenticado tenta acessar consultas | **GET /consultas** - Acesso negado com erro 403 | Alto |
+| C03 | Requisição sem token de autenticação | **GET /consultas** - Erro 401, token não fornecido | Alto |
+| C04 | Requisição com token inválido | **GET /consultas** - Erro 401, token inválido | Médio |
+
+### **CT 2.2 - Como sistema quero controlar acesso a procedimentos para disponibilizar apenas para médicos.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Médico autenticado acessa listagem de procedimentos | **GET /procedimentos** - Acesso permitido, lista retornada | Alto |
+| C02 | Dono autenticado tenta acessar procedimentos | **GET /procedimentos** - Acesso negado com erro 403 | Alto |
+| C03 | Requisição sem token de autenticação | **GET /procedimentos** - Erro 401, token não fornecido | Alto |
+| C04 | Requisição com token inválido | **GET /procedimentos** - Erro 401, token inválido | Médio |
+
+### **CT 2.3 - Como sistema quero controlar criação de pets para permitir apenas médicos autenticados.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Médico autenticado cria pet com dados válidos | **POST /pets** - Pet criado com sucesso, status 201 | Alto |
+| C02 | Dono autenticado tenta criar pet | **POST /pets** - Acesso negado com erro 403 | Alto |
+| C03 | Requisição sem token de autenticação | **POST /pets** - Erro 401, token não fornecido | Alto |
+| C04 | Validar vinculação do pet ao dono | **POST /pets** - Pet associado corretamente ao donoId informado | Médio |
+
+### **CT 3.1 - Como médico quero visualizar todos os pets da clínica para ter acesso completo aos pacientes.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Médico autenticado busca lista de pets | **GET /pets** - Lista completa de pets retornada | Alto |
+| C02 | Validar dados detalhados dos pets | **GET /pets** - Resposta contém informações completas | Médio |
+| C03 | Verificar proteção por autenticação | **GET /pets** - Endpoint protegido adequadamente | Médio |
+
+### **CT 3.2 - Como dono quero visualizar apenas meus pets para acompanhar meus animais.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Dono autenticado busca seus pets | **GET /pets** - Apenas pets do próprio dono retornados | Alto |
+| C02 | Validar filtragem automática por usuário | **GET /pets** - Sistema filtra automaticamente por donoId | Alto |
+| C03 | Verificar proteção por autenticação | **GET /pets** - Endpoint protegido adequadamente | Médio |
+
+### **CT 4.1 - Como médico quero registrar consultas realizadas para manter histórico médico dos pacientes.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Médico autenticado registra consulta válida | **POST /consultas** - Consulta criada com sucesso, status 201 | Alto |
+| C02 | Dono autenticado tenta registrar consulta | **POST /consultas** - Acesso negado com erro 403 | Alto |
+| C03 | Requisição sem token de autenticação | **POST /consultas** - Erro 401, token não fornecido | Alto |
+| C04 | Validar armazenamento dos dados | **POST /consultas** - Dados da consulta salvos corretamente | Médio |
+
+### **CT 4.2 - Como médico quero registrar procedimentos realizados para documentar tratamentos aplicados.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Médico autenticado registra procedimento válido | **POST /procedimentos** - Procedimento criado com sucesso, status 201 | Alto |
+| C02 | Dono autenticado tenta registrar procedimento | **POST /procedimentos** - Acesso negado com erro 403 | Alto |
+| C03 | Requisição sem token de autenticação | **POST /procedimentos** - Erro 401, token não fornecido | Alto |
+| C04 | Validar armazenamento dos dados | **POST /procedimentos** - Dados do procedimento salvos corretamente | Médio |
+
+### **CT 5.1 - Como QA quero implementar testes automatizados com framework robusto para garantir qualidade.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Implementar suite de testes com Mocha/Chai/SuperTest | **Framework de Testes** - 22 testes automatizados funcionais | Alto |
+| C02 | Configurar execução via scripts npm | **package.json** - Scripts test:principais, test:auth, test:authorization | Alto |
+| C03 | Validar isolamento entre testes | **Setup de Testes** - Limpeza automática do banco entre testes | Alto |
+| C04 | Medir taxa de sucesso dos testes | **Execução de Testes** - 91% de taxa de sucesso alcançada | Médio |
+
+### **CT 5.2 - Como QA quero criar helpers reutilizáveis para facilitar manutenção dos testes.**
+
+| # | Condição | Severidade Esperada | Cenário |
+|---|----------|-------------------|---------|
+| C01 | Implementar helpers de configuração | **setup.js** - Configuração base de Chai e SuperTest | Alto |
+| C02 | Criar fixtures de dados padronizados | **fixtures.js** - Dados de teste centralizados e reutilizáveis | Alto |
+| C03 | Desenvolver utilitários de autenticação | **auth-helper.js** - Funções para login automatizado | Alto |
+| C04 | Organizar estrutura de arquivos | **Estrutura** - Pasta helpers/ com utilitários bem definidos | Médio |
 
 ---
 
-## 4. Critérios de Aceitação Geral
+## 5. Ferramentas e Ambiente
 
-- Todos os endpoints principais devem retornar **status HTTP correto** (`200`, `201`, `400`, `404`).  
-- Todos os testes automatizados devem ter resultado **“passed”**.  
-- O sistema deve manter **tempo médio de resposta < 500ms** nos testes de carga.  
-- Nenhum erro crítico deve ocorrer durante a execução dos testes.  
-- A documentação deve refletir a versão atual da API e suas rotas disponíveis.
+### **🔧 Stack de Testes:**
+- **Mocha**: Framework de testes JavaScript
+- **Chai**: Biblioteca de assertions
+- **SuperTest**: Cliente HTTP para testes de API
+- **Postman**: Testes exploratórios e manuais
+- **Node.js**: Runtime de execução
 
----
+### **🌐 Ambiente de Execução:**
+- **URL Base**: `http://localhost:3000`
+- **Banco de Dados**: Em memória (isolamento total)
+- **Autenticação**: JWT com HS256
 
-## 5. Ferramentas e Ambiente de Teste
+### **📁 Estrutura de Arquivos:**
+```
+tests/supertest/
+├── helpers/
+│   ├── setup.js          # Configuração base dos testes
+│   ├── fixtures.js       # Dados padronizados 
+│   └── auth-helper.js    # Utilitários de autenticação
+└── funcional/
+    ├── autenticacao.test.js   # US1.1, US1.2, US1.3
+    └── autorizacao.test.js    # US2.1, US2.2, US2.3, US3.1, US3.2, US4.1, US4.2
+```
 
-| Categoria | Ferramenta / Versão |
-|:--|:--|
-| Linguagem | JavaScript (Node.js) |
-| Framework de API | Express |
-| Testes Funcionais | Mocha / Chai |
-| Testes de Performance | K6 |
-| Gerenciamento de Versão | GitHub |
-| Ambiente de Execução | Localhost (Node.js) / Simulação via Insomnia ou Postman |
-
----
-# 🧭 Tabela de Rastreabilidade de Testes – API Clínica Veterinária
-
-A tabela a seguir apresenta o relacionamento entre os **épicos, histórias de usuário, condições de teste e tipos de testes**, demonstrando o nível de cobertura atual e rastreabilidade de qualidade da **API Clínica Veterinária**.
-
----
-
-| Épico | User Story | Condições de Teste (CTs) | Tipo de Teste | Status |
-|:--|:--|:--|:--|:--:|
-| 🩺 Gestão de Médicos Veterinários | US01 - Cadastro de Médico | CT01 – CT05 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
-| 🐾 Gestão de Pacientes (Pets) | US02 - Cadastro de Paciente | CT06 – CT08 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
-| 🐾 Gestão de Pacientes (Pets) | US03 - Consulta de Pacientes | CT09 – CT10 | Teste Manual / Automatizado | ⏳ Planejado |
-| 💉 Gestão de Procedimentos | US04 - Cadastro de Procedimento | CT11 – CT13 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
-| 💉 Gestão de Procedimentos | US05 - Consulta de Procedimentos | CT14 | Teste Funcional Automatizado | ⚙️ Em andamento |
-| 👩‍⚕️ Cadastro de Donos | US06 - Cadastro de Dono | CT15 – CT18 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
-| 🧪 Qualidade e Testes | US07 - Teste de Performance | CT19 – CT21 | Teste de Performance (K6) | ✅ Concluído |
-| 🧪 Qualidade e Testes | US08 - Testes Funcionais | CT22 – CT25 | Teste Funcional Automatizado (Mocha/Chai) | ⚙️ Em andamento |
-| 🧪 Qualidade e Testes | — | — | Teste de Integração (Postman / Scripts JS) | ⏳ Planejado |
-| 🧪 Qualidade e Testes | — | — | Teste Exploratório (Manual) | ⏳ Planejado |
-
----
-
-## 📊 Legenda de Status
-
-| Símbolo | Significado |
-|:--:|:--|
-| ✅ | Teste implementado e executado com sucesso |
-| ⚙️ | Teste parcialmente implementado ou em execução |
-| ⏳ | Teste planejado, ainda não iniciado |
-| ❌ | Teste falhou ou precisa ser refeito |
-
----
+### **⚡ Comandos de Execução:**
+```bash
+npm run test:principais    # Testes essenciais (autenticação + autorização)
+npm run test:auth          # Apenas testes de autenticação
+npm run test:authorization # Apenas testes de autorização
+npm test                   # Suite completa de testes funcionais
