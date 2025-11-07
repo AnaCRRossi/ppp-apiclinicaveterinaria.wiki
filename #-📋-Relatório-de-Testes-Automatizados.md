@@ -53,25 +53,16 @@ Os testes cobrem as seguintes funcionalidades:
 | **Mochawesome** | Geração de relatórios visuais |
 | **Node.js** | Runtime de execução |
 
-## 🚀 Como Executar os Testes
-
-```bash
-# Executar testes principais com relatório
-npm run test:principais
-
-# Executar apenas testes de autenticação
-npm run test:auth
-
-# Executar apenas testes de autorização
-npm run test:authorization
-
-# Evidências do relatório de testes
+## Evidências do relatório de testes
 
 <img width="1155" height="621" alt="image" src="https://github.com/user-attachments/assets/847f85a6-249f-4f5a-b131-4534240c45bb" />
 
+
 <img width="1141" height="481" alt="image" src="https://github.com/user-attachments/assets/8b8d76ba-0390-4f8b-937b-3255e9a296bc" />
 
+
 <img width="1140" height="651" alt="image" src="https://github.com/user-attachments/assets/95c9975a-7856-4f1c-9f4d-2ad39515f1d6" />
+
 
 <img width="1145" height="264" alt="image" src="https://github.com/user-attachments/assets/fed69930-01f1-4c6f-887c-d913162ea0b7" />
 
